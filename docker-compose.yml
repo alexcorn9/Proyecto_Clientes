@@ -1,0 +1,34 @@
+# Levanta todo el sistema en la máquina virtual de AWS con:  docker compose up -d --build
+# Los valores ${...} se leen del archivo .env que está junto a este archivo.
+services:
+  # API de Node.js (no se expone a internet directamente, solo a través de Nginx)
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      - CORS_EN_BACKEND=false # en el servidor el CORS lo maneja Nginx
+    restart: always
+
+  # React compilado y servido con Nginx
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: https://${API_DOMAIN}
+    restart: always
+
+  # Nginx "portero": recibe todo en el puerto 80 y lo manda al contenedor correcto
+  # según el subdominio. Cloudflare apunta los dos subdominios a la IP de la máquina.
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    environment:
+      - FRONT_DOMAIN=${FRONT_DOMAIN}
+      - API_DOMAIN=${API_DOMAIN}
+    depends_on:
+      - backend
+      - frontend
+    restart: always
