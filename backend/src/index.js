@@ -35,7 +35,7 @@ async function crearUsuariosIniciales() {
   if ((await Empleado.countDocuments()) > 0) return;
   await Empleado.create([
     { numero: 1, nombre: 'Admin', apellido: 'BIC', turno: 'Matutino', rol: 'admin', password: await bcrypt.hash('admin123', 10) },
-    { numero: 2, nombre: 'Ramón', apellido: 'Briseño', turno: 'Matutino', rol: 'operador', password: await bcrypt.hash('operador123', 10) },
+    { numero: 2, nombre: 'Alejandro', apellido: 'Cornejo', turno: 'Matutino', rol: 'operador', password: await bcrypt.hash('operador123', 10) },
   ]);
   console.log('Usuarios iniciales creados: 1/admin123 (admin) y 2/operador123 (operador)');
 }

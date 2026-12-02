@@ -2,6 +2,10 @@
 
 Sistema web para generar, guardar e imprimir etiquetas de producción por caja.
 
+**En línea:**
+- Frontend: <https://molina-fe.jorgeup.fun>
+- Backend (API): <https://molina-be.jorgeup.fun>
+
 | Parte | Tecnología | Carpeta |
 |---|---|---|
 | Backend (API) | Node.js + Express + MongoDB (Mongoose) + JWT | [`backend/`](backend/README.md) |
@@ -13,11 +17,11 @@ Sistema web para generar, guardar e imprimir etiquetas de producción por caja.
 
 ```
 Navegador ──► Cloudflare ──► EC2 (AWS) ──► Nginx (puerto 80)
-                                              ├─ bic.tudominio.com      → contenedor frontend (React)
-                                              └─ api-bic.tudominio.com  → contenedor backend (Express) ──► MongoDB Atlas
+                                              ├─ molina-fe.jorgeup.fun  → contenedor frontend (React)
+                                              └─ molina-be.jorgeup.fun  → contenedor backend (Express) ──► MongoDB Atlas
 ```
 
-1. El usuario entra a `bic.tudominio.com`. Cloudflare manda la petición a la IP de la EC2.
+1. El usuario entra a `molina-fe.jorgeup.fun`. Cloudflare manda la petición a la IP de la EC2.
 2. **Nginx** mira el subdominio: si es el del frontend, entrega la app de React; si es el de la API, se la pasa al backend y agrega los encabezados **CORS**.
 3. El usuario inicia sesión: el backend revisa la contraseña (cifrada con **bcrypt**) y regresa un **token JWT**.
 4. En cada petición el frontend manda `Authorization: Bearer <token>`. El backend verifica el token y el **rol** (operador o admin).
@@ -37,7 +41,7 @@ Se crean solos la primera vez que arranca el backend con la base vacía:
 | Número | Contraseña | Rol |
 |---|---|---|
 | 1 | admin123 | Administrador |
-| 2 | operador123 | Operador |
+| 2 | operador123 | Operador (Alejandro Cornejo) |
 
 El archivo [`ejemplos/pedidos_clientes.csv`](ejemplos/pedidos_clientes.csv) sirve para probar la importación de pedidos.
 
@@ -89,8 +93,8 @@ npm run dev              # http://localhost:5173
 ### 2.3 Cloudflare (subdominios)
 1. Agrega tu dominio en Cloudflare (y cambia los *nameservers* donde lo compraste).
 2. *DNS* → agrega dos registros **A** que apunten a la IP de la EC2, con la nube naranja (*Proxied*) activada:
-   - `bic` → IP de la EC2 (frontend)
-   - `api-bic` → IP de la EC2 (backend)
+   - `molina-fe` → IP de la EC2 (frontend)
+   - `molina-be` → IP de la EC2 (backend)
 3. *SSL/TLS* → modo **Flexible** (Cloudflare pone el HTTPS; la EC2 solo usa el puerto 80).
 
 ### 2.4 Subir el código y arrancar
@@ -100,7 +104,7 @@ cp .env.example .env                  # pon FRONT_DOMAIN y API_DOMAIN
 cp backend/.env.example backend/.env  # pon MONGO_URI y JWT_SECRET
 docker compose up -d --build
 ```
-Listo: abre `https://bic.tudominio.com`.
+Listo: abre `https://molina-fe.jorgeup.fun`.
 
 Comandos útiles:
 ```bash
