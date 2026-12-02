@@ -1,6 +1,6 @@
 # Backend – Sistema BIC
 
-API REST hecha con **Node.js + Express**, base de datos **MongoDB Atlas** (con Mongoose) y login con **JWT**.
+API REST hecha con **Node.js + Express** (módulos `import`/`export`, misma estructura que el proyecto base `audiovisual-back`), base de datos **MongoDB Atlas** (con Mongoose) y login con **JWT**.
 
 ## Correrlo
 ```bash
@@ -17,7 +17,9 @@ docker run -p 3000:3000 --env-file .env bic-backend
 ## Archivos
 | Archivo | Qué hace |
 |---|---|
-| `src/index.js` | Arranca Express, conecta a MongoDB, crea los usuarios de prueba |
+| `src/app.js` | Arranca Express, registra las rutas y crea los usuarios de prueba |
+| `src/config/db.js` | Conexión a MongoDB Atlas (si falla, el servidor se detiene) |
+| `src/middleware/errors.js` | Manejador de errores: responde en JSON y oculta el detalle si `MODE=production` |
 | `src/modelos.js` | Colecciones: Empleado, Pedido, Etiqueta, Bitacora |
 | `src/auth.js` | Crear y verificar tokens JWT, revisar el rol |
 | `src/logica.js` | Siguiente caja libre, piezas por caja, estatus del pedido, bitácora |

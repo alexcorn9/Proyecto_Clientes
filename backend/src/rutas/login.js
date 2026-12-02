@@ -1,8 +1,8 @@
 // POST /api/login  -> inicia sesión con número de empleado y contraseña (RF-01)
-const express = require('express');
-const bcrypt = require('bcryptjs');
-const { Empleado } = require('../modelos');
-const { crearToken } = require('../auth');
+import express from 'express';
+import bcrypt from 'bcryptjs';
+import { Empleado } from '../modelos.js';
+import { crearToken } from '../auth.js';
 
 const router = express.Router();
 
@@ -26,4 +26,4 @@ router.post('/', async (req, res) => {
   });
 });
 
-module.exports = router;
+export default router;

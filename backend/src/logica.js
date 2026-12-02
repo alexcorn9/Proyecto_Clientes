@@ -1,5 +1,5 @@
 // Funciones de apoyo que usan varias rutas.
-const { Pedido, Etiqueta, Bitacora } = require('./modelos');
+import { Pedido, Etiqueta, Bitacora } from './modelos.js';
 
 // Un turno dura 8 horas. El operador solo puede borrar etiquetas de su turno
 // y el reporte del turno toma las etiquetas de las últimas 8 horas.
@@ -47,4 +47,4 @@ async function registrar(accion, numeroEtiqueta, usuario, detalle = '') {
   });
 }
 
-module.exports = { inicioDelTurno, piezasDeCaja, siguienteCaja, actualizarAvance, registrar };
+export { inicioDelTurno, piezasDeCaja, siguienteCaja, actualizarAvance, registrar };

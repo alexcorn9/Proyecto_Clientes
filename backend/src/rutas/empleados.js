@@ -1,8 +1,8 @@
 // CRUD de empleados (RF-16). Solo el administrador.
-const express = require('express');
-const bcrypt = require('bcryptjs');
-const { Empleado } = require('../modelos');
-const { verificarToken, soloRol } = require('../auth');
+import express from 'express';
+import bcrypt from 'bcryptjs';
+import { Empleado } from '../modelos.js';
+import { verificarToken, soloRol } from '../auth.js';
 
 const router = express.Router();
 router.use(verificarToken, soloRol('admin'));
@@ -46,4 +46,4 @@ router.delete('/:numero', async (req, res) => {
   res.json({ ok: true });
 });
 
-module.exports = router;
+export default router;

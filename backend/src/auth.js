@@ -1,5 +1,5 @@
 // Autenticación con tokens JWT.
-const jwt = require('jsonwebtoken');
+import jwt from 'jsonwebtoken';
 
 const SECRETO = process.env.JWT_SECRET || 'cambia-este-secreto';
 
@@ -35,4 +35,4 @@ function soloRol(rol) {
   };
 }
 
-module.exports = { crearToken, verificarToken, soloRol };
+export { crearToken, verificarToken, soloRol };

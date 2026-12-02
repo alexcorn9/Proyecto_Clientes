@@ -1,10 +1,10 @@
 // Etiquetas: generar, listar, PDF, reimprimir, editar, eliminar, Excel y reporte del turno.
-const express = require('express');
-const XLSX = require('xlsx');
-const { Pedido, Etiqueta, Bitacora } = require('../modelos');
-const { verificarToken, soloRol } = require('../auth');
-const { enviarPdfEtiqueta } = require('../pdf');
-const { inicioDelTurno, piezasDeCaja, siguienteCaja, actualizarAvance, registrar } = require('../logica');
+import express from 'express';
+import XLSX from 'xlsx';
+import { Pedido, Etiqueta, Bitacora } from '../modelos.js';
+import { verificarToken, soloRol } from '../auth.js';
+import { enviarPdfEtiqueta } from '../pdf.js';
+import { inicioDelTurno, piezasDeCaja, siguienteCaja, actualizarAvance, registrar } from '../logica.js';
 
 const router = express.Router();
 router.use(verificarToken);
@@ -179,4 +179,4 @@ router.delete('/:numero', soloRol('operador'), async (req, res) => {
   res.json({ ok: true });
 });
 
-module.exports = router;
+export default router;

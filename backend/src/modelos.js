@@ -1,6 +1,6 @@
 // Modelos de la base de datos (MongoDB con Mongoose).
 // Cada modelo es una "colección" (como una tabla) en MongoDB.
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 // ---------- Empleado ----------
 const empleadoSchema = new mongoose.Schema({
@@ -62,9 +62,7 @@ const bitacoraSchema = new mongoose.Schema({
   fecha: { type: Date, default: Date.now },
 });
 
-module.exports = {
-  Empleado: mongoose.model('Empleado', empleadoSchema),
-  Pedido: mongoose.model('Pedido', pedidoSchema),
-  Etiqueta: mongoose.model('Etiqueta', etiquetaSchema),
-  Bitacora: mongoose.model('Bitacora', bitacoraSchema),
-};
+export const Empleado = mongoose.model('Empleado', empleadoSchema);
+export const Pedido = mongoose.model('Pedido', pedidoSchema);
+export const Etiqueta = mongoose.model('Etiqueta', etiquetaSchema);
+export const Bitacora = mongoose.model('Bitacora', bitacoraSchema);

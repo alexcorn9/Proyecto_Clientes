@@ -1,9 +1,9 @@
 // Pedidos: listar, importar desde Excel/CSV y eliminar (RF-12, RF-13, RF-14, RF-22).
-const express = require('express');
-const multer = require('multer');
-const XLSX = require('xlsx');
-const { Pedido } = require('../modelos');
-const { verificarToken, soloRol } = require('../auth');
+import express from 'express';
+import multer from 'multer';
+import XLSX from 'xlsx';
+import { Pedido } from '../modelos.js';
+import { verificarToken, soloRol } from '../auth.js';
 
 const router = express.Router();
 const subida = multer({ storage: multer.memoryStorage() }); // el archivo queda en memoria (req.file.buffer)
@@ -65,4 +65,4 @@ router.delete('/:numero', soloRol('admin'), async (req, res) => {
   res.json({ ok: true });
 });
 
-module.exports = router;
+export default router;

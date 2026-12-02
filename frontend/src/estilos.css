@@ -1,11 +1,11 @@
-/* Estilos del sistema, inspirados en el prototipo de Figma */
+/* Estilos del sistema. Color principal: verde azulado (#0f766e) */
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Roboto, Arial, sans-serif; color: #222; background: #fff; }
 button { font-family: inherit; cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.5; }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
-.barra { background: #2f72d0; color: #fff; font-size: 22px; padding: 16px 24px; text-align: center; }
+.barra { background: #0f766e; color: #fff; font-size: 22px; padding: 16px 24px; text-align: center; }
 .cuerpo { display: flex; flex: 1; }
 
 /* Menú lateral */
@@ -15,17 +15,17 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .perfil-nombre { font-size: 18px; }
 .perfil-rol { color: #666; font-size: 13px; }
 .menu button { background: none; border: none; border-bottom: 1px solid #e4e4e4; text-align: left; padding: 16px; font-size: 15px; }
-.menu button:hover { background: #f2f6fc; }
-.menu button.activo { background: #e7effb; color: #2f72d0; font-weight: 500; }
+.menu button:hover { background: #eef8f6; }
+.menu button.activo { background: #dff3ef; color: #0f766e; font-weight: 500; }
 .menu .salir { margin-top: auto; color: #c62828; border-top: 1px solid #e4e4e4; }
 
 .contenido { flex: 1; padding: 20px 28px; min-width: 0; }
 .titulo-pagina { font-size: 13px; font-weight: 500; letter-spacing: 1px; color: #555; margin: 0 0 16px; }
 
 /* Botones */
-.boton { background: #2f72d0; color: #fff; border: none; border-radius: 4px; padding: 10px 16px;
+.boton { background: #0f766e; color: #fff; border: none; border-radius: 4px; padding: 10px 16px;
   font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
-.boton:hover:not(:disabled) { background: #245db0; }
+.boton:hover:not(:disabled) { background: #115e59; }
 .icono { background: none; border: none; font-size: 18px; padding: 2px 4px; }
 .derecha { display: flex; justify-content: flex-end; margin: 12px 0; }
 
@@ -36,7 +36,7 @@ input, select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px s
 input:disabled, select:disabled { background: #f4f4f4; }
 .nota { color: #666; font-size: 13px; }
 .error { color: #c62828; font-size: 14px; margin: 0; }
-.mensaje { color: #2f72d0; font-size: 14px; margin-left: 12px; }
+.mensaje { color: #0f766e; font-size: 14px; margin-left: 12px; }
 
 /* Login */
 .login { width: 340px; margin: 60px auto; display: flex; flex-direction: column; gap: 16px;
@@ -54,7 +54,7 @@ input:disabled, select:disabled { background: #f4f4f4; }
 .tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabla th { text-align: left; font-weight: 500; padding: 10px; border-bottom: 1px solid #ddd; cursor: pointer; user-select: none; white-space: nowrap; }
 .tabla td { padding: 8px 10px; border-bottom: 1px solid #eee; }
-.tabla tr:hover td { background: #fafbfd; }
+.tabla tr:hover td { background: #f7fbfa; }
 .acciones { white-space: nowrap; }
 .vacio { text-align: center; color: #888; padding: 24px !important; }
 .paginacion { display: flex; justify-content: flex-end; align-items: center; gap: 12px; font-size: 13px; padding: 12px 0; }
@@ -67,8 +67,8 @@ input:disabled, select:disabled { background: #f4f4f4; }
 .estatus.no-iniciado { background: #eee; color: #555; }
 .estatus.progreso { background: #fff3cd; color: #8a6d00; }
 .estatus.terminado { background: #d7f2dd; color: #1e7b34; }
-.barra-avance { position: relative; width: 110px; height: 18px; background: #e8eef8; border-radius: 9px; overflow: hidden; }
-.barra-avance div { height: 100%; background: #2f72d0; }
+.barra-avance { position: relative; width: 110px; height: 18px; background: #e3f1ee; border-radius: 9px; overflow: hidden; }
+.barra-avance div { height: 100%; background: #0f766e; }
 .barra-avance span { position: absolute; inset: 0; text-align: center; font-size: 12px; line-height: 18px; }
 
 /* Ventana emergente */

@@ -2,10 +2,11 @@
   "name": "bic-backend",
   "version": "1.0.0",
   "description": "API del sistema Empresa BIC control de etiquetas",
-  "main": "src/index.js",
+  "type": "module",
+  "main": "src/app.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
