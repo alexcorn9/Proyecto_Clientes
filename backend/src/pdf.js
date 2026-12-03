@@ -11,7 +11,7 @@ function enviarPdfEtiqueta(datos, res) {
   res.setHeader('Content-Disposition', `inline; filename="etiqueta-caja-${datos.caja}.pdf"`);
   doc.pipe(res);
 
-  // Marco azul redondeado
+  // Marco redondeado con el color principal
   doc.roundedRect(10, 10, 340, 280, 12).lineWidth(2).stroke(PRINCIPAL);
 
   // Títulos
